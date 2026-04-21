@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-paper: #F4F1EB;
+  --color-paper-elev: #FFFFFF;
+  --color-ink: #0A0A0B;
+  --color-ink-2: #2B2B2F;
+  --color-ink-3: #8A8A93;
+  --color-hairline: rgba(10, 10, 11, 0.08);
+  --color-accent: #E5242B;
+  --color-accent-soft: #FBE6E7;
+  --color-purple: #8B5CF6;
+  --color-green: #16A34A;
+  --color-amber: #D97706;
+}
+
+@layer components {
+  .ticker {
+    @apply h-[44px] bg-ink text-paper flex items-center px-6 text-[11px] uppercase tracking-[0.14em] font-mono border-b border-hairline;
+  }
+  
+  .header {
+    @apply h-[120px] px-10 flex justify-between items-center border-b border-hairline;
+  }
+
+  .label-mono {
+    @apply text-[11px] text-ink-3 uppercase tracking-[0.14em] font-mono font-bold mb-2;
+  }
+
+  .big-data {
+    @apply font-serif italic text-8xl leading-[0.8] tabular-nums;
+  }
+
+  .btn-editorial {
+    @apply font-mono uppercase tracking-[0.2em] text-[13px] pb-1 border-b border-ink cursor-pointer hover:text-accent hover:border-accent transition-colors;
+  }
+
+  .sector-row {
+    @apply flex items-center gap-3 mb-1.5 text-sm font-medium font-mono uppercase h-6;
+  }
+
+  .sector-bar {
+    @apply w-[3px] h-4 bg-ink-3;
+  }
+
+  .sector-bar.purple { @apply bg-purple; }
+  .sector-bar.green { @apply bg-green; }
+  .sector-bar.amber { @apply bg-amber; }
+
+  .drs-chip {
+    @apply bg-ink text-paper px-3 py-1 text-[12px] tracking-[0.1em] font-bold rounded-[2px];
+  }
+
+  .drs-chip.active {
+    @apply bg-accent;
+  }
+
+  /* Custom Utilities */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-hairline;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ink-3;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink selection:bg-accent selection:text-paper antialiased;
+    cursor: default;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.track-glow {
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
